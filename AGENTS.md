@@ -53,3 +53,21 @@ Creation de módulo interno con API de Google para mostrar lugares con presencia
 Optimización de código, reduciendo el estado de carga de datos desde la base de datos hasta en un 80% al obtener información de firebase
 Creation de una aplicación web para cotización de seguros, con tracking de usuarios y conocer como llegó a la página web e integración con sistemas de pago Stripe
 Creation de un sistema de analisis de pólizas de seguro en PDF para extraer información y autollenar formularios internos utilizando APIs de terceros para extraer la información del PDF y obtener los datos con expresiones REGEX
+
+### Rumbo - Herramienta interna de gestión de proyectos (full stack)
+
+Aplicación de tableros y tareas creada desde 0 para reemplazar Monday.com en un equipo de 5-15 personas. En producción en rumbo.edgaropech.dev.
+
+NextJS 16 (App Router) - Typescript - Tailwind 4 - shadcn/ui sobre Radix - Drizzle ORM sobre Postgres - Supabase (Auth + Storage) - dnd-kit - TanStack Table - Recharts - Resend - SDK de Claude - Sentry - Vercel.
+
+Tableros kanban con arrastrar y soltar, asignación de personas y comentarios, con orden por rank fraccionario para no reescribir listas completas en cada movimiento.
+
+Arquitectura multitenant con aislamiento estricto por organización: cada consulta se filtra por la membresía del usuario, con roles y jerarquía de empresas y subempresas.
+
+Migración del histórico de Monday vía su API, con `source` + `external_id` en todo lo migrable para poder reimportar sin duplicar. Quince meses de histórico real: más de novecientas tareas y tres mil eventos.
+
+Bitácora de eventos de solo escritura como fuente única de los reportes de tiempo: carga por persona, estado por tablero, tiempo de ciclo, permanencia por etapa y cumplimiento de fechas.
+
+Resumen ejecutivo semanal automatizado: un cron de los lunes calcula las métricas exactas, el SDK de Claude redacta la narrativa a partir de esos números y el correo sale con Resend, con histórico consultable dentro de la aplicación.
+
+Autenticación con Google y enlace de acceso por correo, acceso por invitación y dominios de correo admitidos.

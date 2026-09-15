@@ -14,6 +14,14 @@ export function WorkSection() {
       liveUrl: "https://app.edgaropech.dev",
     },
     {
+      title: "Rumbo (Multi-Tenant Project Management)",
+      description: "Internal boards-and-tasks tool built to replace Monday.com: drag-and-drop kanban boards, task assignment and comments, and progress reports \u2014 workload per person, board status, cycle time and due-date compliance \u2014 over fifteen months of imported history. A Monday-morning cron drafts a weekly executive summary with the Claude API from exact metrics and emails it to stakeholders. Multi-tenant with strict per-organization isolation and Google sign-in. Note: access is restricted to team members.",
+      image: "/rumbo.png",
+      technologies: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL", "Supabase", "Claude API", "Resend", "Vercel Cron"],
+      liveUrl: "https://rumbo.edgaropech.dev",
+      liveUrlLabel: "Login Page",
+    },
+    {
       title: "AI-Powered Supply Chain SaaS (Vemio)",
       description: "Enterprise SaaS platform featuring generative AI copilots (built with LangChain and Generative UI), predictive demand forecasting, Revenue Growth Management models, and custom promotions. Note: Access to the production app is restricted, but the first-version mockup is publicly accessible.",
       image: "/vemio.png",
