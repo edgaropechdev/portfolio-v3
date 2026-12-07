@@ -1,103 +1,68 @@
-"use client"
-
-import { Badge } from "@/components/ui/badge"
+import { Reveal } from "@/components/motion/reveal"
+import { SectionHeading } from "@/components/section-heading"
+import { stack } from "@/lib/content"
 
 export function AboutSection() {
-  const interests = [
-    "Clean Architecture", 
-    "Performance Optimization", 
-    "User Experience", 
-    "Continuous Learning", 
-    "Mobile First Design", 
-    "Systems Scaling"
-  ]
-  const languages = [
-    { name: "English", level: "Conversational" },
-    { name: "Spanish", level: "Native" }
-  ]
-
   return (
-    <section id="about" className="py-24 bg-background border-t border-border">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-8 w-full">
-        <div className="max-w-[1152px] mx-auto">
-          {/* Section Title */}
-          <div className="text-left mb-16">
-            <h2 className="text-h2 font-bold text-foreground tracking-tight mb-4">
-              About Me
-            </h2>
-            <p className="text-body text-secondary-text max-w-2xl">
-              A glimpse into my background, core engineering philosophy, and communication skills.
-            </p>
-          </div>
+    <section id="about" className="border-t border-border py-24 sm:py-32">
+      <div className="shell">
+        <SectionHeading index="04" label="About" title="Engineer by trade, product person by habit." />
 
-          {/* Grid Layout */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            
-            {/* Image Column */}
-            <div className="lg:col-span-5">
-              <div className="relative aspect-square w-full max-w-md mx-auto overflow-hidden border border-border rounded-[20px] bg-card">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-4">
+            <figure className="group relative mx-auto max-w-sm lg:sticky lg:top-28 overflow-hidden rounded-[20px] border border-border bg-card p-2">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[14px]">
                 <img
                   src="/me.jpg"
-                  alt="Edgar Osvaldo Pech García professional portrait"
-                  className="w-full h-full object-cover transition-transform duration-200 hover:scale-[1.01]"
+                  alt="Portrait of Edgar Osvaldo Pech García"
                   loading="lazy"
+                  className="h-full w-full object-cover grayscale-[35%] transition-[filter,transform] duration-700 group-hover:scale-[1.02] group-hover:grayscale-0"
+                />
+                <div
+                  aria-hidden
+                  className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent"
                 />
               </div>
+              <figcaption className="absolute inset-x-6 bottom-6 flex items-center justify-between font-mono text-micro text-muted-foreground">
+                <span>Cancún, MX</span>
+                <span>ES · EN</span>
+              </figcaption>
+            </figure>
+          </Reveal>
+
+          <div className="lg:col-span-8">
+            <Reveal className="max-w-[640px] space-y-5 text-body text-muted-foreground text-pretty">
+              <p>
+                I started in insurtech, moved into enterprise dashboards for Coca-Cola&apos;s bottler, and then spent two
+                years building an AI-powered analytics platform from an empty repository.
+              </p>
+              <p>
+                What I care about is the stretch between a client&apos;s problem and code in production: understanding the
+                business, cutting the MVP to what matters, and leaving behind systems — and conventions — that the next
+                engineer or agent can extend without fear.
+              </p>
+              <p className="text-small">
+                Spanish is my first language; I work daily in English.
+              </p>
+            </Reveal>
+
+            <div className="mt-14 grid gap-px overflow-hidden rounded-[20px] border border-border bg-border sm:grid-cols-2">
+              {stack.map((group, i) => (
+                <Reveal key={group.group} delay={i * 0.06} className="bg-background p-6">
+                  <h3 className="font-mono text-micro uppercase tracking-[0.18em] text-accent">{group.group}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-x-2 gap-y-2">
+                    {group.items.map((item) => (
+                      <li
+                        key={item}
+                        className="rounded-full border border-border bg-card px-3 py-1 text-caption text-muted-foreground transition-colors duration-300 hover:border-accent/40 hover:text-foreground"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ))}
             </div>
-
-            {/* Info Column */}
-            <div className="lg:col-span-7 space-y-10">
-              
-              {/* Philosophy */}
-              <div className="space-y-4">
-                <h3 className="text-h3 font-bold text-foreground tracking-tight">
-                  My Philosophy
-                </h3>
-                <p className="text-small text-secondary-text leading-relaxed">
-                  I believe in writing code that is not only functional, but maintainable, scale-friendly, and elegant. 
-                  My engineering approach unifies rigorous technical design with a user-first visual paradigm, ensuring that 
-                  every deployment satisfies business objectives while delivering high-clarity user experiences.
-                </p>
-              </div>
-
-              {/* Core Interests & Competencies */}
-              <div className="space-y-4">
-                <h4 className="text-small font-semibold text-foreground uppercase tracking-wider font-mono">
-                  Core Interests
-                </h4>
-                <div className="flex flex-wrap gap-2">
-                  {interests.map((interest) => (
-                    <Badge
-                      key={interest}
-                      variant="outline"
-                      className="bg-card text-secondary-text text-caption border-border rounded-[12px] px-3 py-1 font-medium font-mono"
-                    >
-                      {interest}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              {/* Languages */}
-              <div className="space-y-4">
-                <h4 className="text-small font-semibold text-foreground uppercase tracking-wider font-mono">
-                  Languages
-                </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {languages.map((language) => (
-                    <div 
-                      key={language.name} 
-                      className="bg-card border border-border rounded-[12px] p-4 flex justify-between items-center"
-                    >
-                      <span className="text-small font-medium text-foreground">{language.name}</span>
-                      <span className="text-caption font-mono text-secondary-text">{language.level}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-            </div>
-
           </div>
         </div>
       </div>
