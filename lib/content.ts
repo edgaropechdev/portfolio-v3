@@ -23,12 +23,31 @@ export type Project = {
 
 export const stats = [
   { value: "80%", label: "less Firebase load", context: "Clupp" },
-  { value: "100/100", label: "Lighthouse, all four categories", context: "Eleva Capital" },
+  { value: "100/100", label: "Lighthouse, all four categories", context: "Eleva Capital Group" },
   { value: "3,000+", label: "events migrated from Monday", context: "Rumbo" },
   { value: "LATAM", label: "ops dashboards in production", context: "Femsa · Coca-Cola" },
 ]
 
 export const featuredProjects: FeaturedProject[] = [
+  {
+    slug: "real-crm",
+    title: "Real CRM",
+    kicker: "Multi-tenant real-estate CRM · Solo build · In production",
+    summary:
+      "CRM I designed and built alone for Tropical Realty, which runs its real-estate sales on it: leads inbox, sales pipeline, brokers, unit inventory with shareable sales kits, agenda and automations. Claude Code wrote much of the code; I owned the business discovery, the data model and every critical decision. It imported the legacy CRM and receives the leads from the group's websites.",
+    decisions: [
+      "Invite-only multi-tenancy on Better Auth: every tenant route checks membership per request, and external brokers only see the deals they registered.",
+      "Roles and permissions defined once in a shared package and enforced by auth, API and UI alike.",
+      "Lead intake through per-organization API keys, UTM attribution, round-robin assignment and a spam hold; CRM events go out as signed webhooks.",
+      "One server with no open ports: Docker Compose behind a Cloudflare Tunnel, CI-built images and encrypted off-site backups. Public API docs generated from OpenAPI.",
+    ],
+    image: "/real-crm.png",
+    stack: ["NestJS", "React", "TypeScript", "Drizzle", "PostgreSQL", "Better Auth", "Docker", "Cloudflare Tunnel"],
+    links: [
+      { href: "https://crm.tropicalrealty.com.mx", label: "Landing" },
+      { href: "https://crm-docs.tropicalrealty.com.mx", label: "API docs" },
+    ],
+  },
   {
     slug: "rumbo",
     title: "Rumbo",
@@ -173,17 +192,18 @@ export const principles = [
 export const experience = [
   {
     role: "Web Developer",
-    company: "Eleva Capital",
+    company: "Eleva Capital Group",
     period: "Jul 2026 — Present",
-    location: "Remote, MX",
+    location: "On-site, MX",
     highlights: [
-      "Own the web platform of four real-estate brands: performance, structured data, SEO and uptime.",
-      "Led incident response on a compromised production VPS running a cryptominer: containment, cleanup, WAF hardening and the outage runbook now used as standing procedure.",
-      "Built a PHP REST bridge that exposes Elementor's layout tree for programmatic editing, with per-post permissions, automatic backups and cache purge.",
-      "Automated audits and content operations with ~40 Python scripts over the WordPress REST API.",
-      "Shipped an Astro + Cloudflare Workers landing scoring 100/100 in all four Lighthouse categories.",
+      "Built Real CRM on my own, from business discovery to production: the multi-tenant CRM Tropical Realty sells with, on NestJS, React and Postgres, with Claude Code as the coding agent.",
+      "Moved soleblu.mx and villageblu.com.mx off WordPress to Astro on Cloudflare Workers, with their blogs and a 700+ asset media library in Sanity. The elevacap.com cutover comes next.",
+      "Consolidated the group's sites and the Sanity Studio into a pnpm monorepo with per-site deploys; unit availability syncs daily from marketing's spreadsheet, so no page hard-codes it.",
+      "Shipped a read-only availability API (PHP 8.2 + Slim, OpenAPI contract, CI/CD) that feeds the interactive floor plans and retired the legacy app.",
+      "Wrote an MCP server and an Elementor REST bridge so AI agents edit the live WordPress sites with automatic backups and verification.",
+      "Led incident response on a cryptominer and a malicious-script injection on the production VPS, and the technical handover of the CRM, servers and sites from an outside agency.",
     ],
-    stack: ["PHP", "WordPress", "Python", "Astro", "Cloudflare Workers", "schema.org"],
+    stack: ["TypeScript", "NestJS", "Astro", "Sanity", "Cloudflare Workers", "PostgreSQL", "PHP", "WordPress", "MCP"],
   },
   {
     role: "Front-End & AI Integration Engineer",
@@ -239,7 +259,7 @@ export const experience = [
 export const stack = [
   { group: "Product", items: ["React", "Next.js", "TypeScript", "React Native", "Tailwind CSS", "shadcn/ui", "Astro"] },
   { group: "AI", items: ["Claude API", "LangChain", "Generative UI", "MCP servers", "Prompt & context design"] },
-  { group: "Data & backend", items: ["PostgreSQL", "Supabase", "Drizzle", "Prisma", "Firebase", "Python", "Elixir / Phoenix", "PHP", "Express"] },
+  { group: "Data & backend", items: ["PostgreSQL", "Supabase", "Drizzle", "Prisma", "NestJS", "Sanity", "Firebase", "Python", "Elixir / Phoenix", "PHP", "Express"] },
   { group: "Cloud & ops", items: ["AWS", "Vercel", "Cloudflare Workers", "Google Cloud", "Docker", "Sentry", "Git"] },
 ]
 

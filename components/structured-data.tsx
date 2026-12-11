@@ -37,7 +37,7 @@ const schema = {
       description: site.description,
       email: `mailto:${site.email}`,
       address: { "@type": "PostalAddress", addressLocality: "Cancún", addressRegion: "Quintana Roo", addressCountry: "MX" },
-      worksFor: { "@type": "Organization", name: "Eleva Capital", url: "https://elevacap.com" },
+      worksFor: { "@type": "Organization", name: "Eleva Capital Group", url: "https://elevacap.com" },
       alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Politécnica de Quintana Roo" },
       knowsLanguage: ["es", "en"],
       knowsAbout: [
