@@ -1,76 +1,49 @@
 import type React from "react"
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { StructuredData } from "@/components/structured-data"
+import { site, siteUrl } from "@/lib/site"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://edgaropech.dev"),
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Edgar Osvaldo Pech García | Software Engineer",
-    template: "%s | Edgar Osvaldo Pech García"
+    default: site.title,
+    template: `%s | ${site.name}`,
   },
-  description: "Full-Stack Engineer and AI Integration Developer specializing in React, Next.js, React Native, Supabase, Elixir, and AWS cloud solutions.",
-  keywords: [
-    "Edgar Osvaldo Pech Garcia",
-    "Edgar Pech",
-    "Software Engineer",
-    "Full-Stack Developer",
-    "AI Developer",
-    "Next.js Developer",
-    "React Native Developer",
-    "Supabase Developer",
-    "Elixir Phoenix Developer",
-    "Cancún",
-    "México",
-    "Remote Developer",
-    "Web Development",
-    "LangChain",
-    "Generative UI",
-    "Eleva Capital",
-    "Clupp",
-    "Vemio",
-    "Femsa"
-  ],
-  authors: [{ name: "Edgar Osvaldo Pech García", url: "https://edgaropech.dev" }],
-  creator: "Edgar Osvaldo Pech García",
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.fullName, url: siteUrl }],
+  creator: site.fullName,
+  alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
+    type: "profile",
+    firstName: "Edgar",
+    lastName: "Pech García",
+    username: "edgaropechdev",
     locale: "en_US",
-    url: "https://edgaropech.dev",
-    title: "Edgar Osvaldo Pech García | Software Engineer",
-    description: "Senior Full-Stack Engineer and AI Integration Developer specializing in React, Next.js, React Native, Supabase, Elixir, and AWS cloud solutions.",
-    siteName: "Edgar Pech Portfolio",
-    images: [
-      {
-        url: "/me.jpg",
-        width: 800,
-        height: 800,
-        alt: "Edgar Osvaldo Pech García",
-      },
-    ],
+    alternateLocale: ["es_MX"],
+    url: "/",
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Edgar Osvaldo Pech García | Software Engineer",
-    description: "Senior Full-Stack Engineer and AI Integration Developer specializing in React, Next.js, React Native, Supabase, Elixir, and AWS cloud solutions.",
-    images: ["/me.jpg"],
+    title: site.title,
+    description: site.description,
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
-  alternates: {
-    canonical: "https://edgaropech.dev",
-  },
+}
+
+export const viewport: Viewport = {
+  themeColor: "#09090B",
+  colorScheme: "dark",
 }
 
 export default function RootLayout({

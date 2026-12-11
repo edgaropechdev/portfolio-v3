@@ -1,221 +1,157 @@
-"use client"
+import { ArrowUpRight, Github } from "lucide-react"
+import { Reveal } from "@/components/motion/reveal"
+import { Spotlight } from "@/components/motion/spotlight"
+import { SectionHeading } from "@/components/section-heading"
+import { earlierProjects, featuredProjects, projects, type ProjectLink } from "@/lib/content"
+import { cn } from "@/lib/utils"
 
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ExternalLink, Github } from "lucide-react"
+function LinkPill({ link, title }: { link: ProjectLink; title: string }) {
+  const Icon = link.kind === "code" ? Github : ArrowUpRight
+  return (
+    <a
+      href={link.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${link.label}: ${title} (opens in a new tab)`}
+      className="group/link inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-4 text-caption text-muted-foreground transition-colors duration-300 hover:border-accent/50 hover:text-foreground"
+    >
+      {link.label}
+      <Icon className="h-3.5 w-3.5 transition-transform duration-300 group-hover/link:-translate-y-px group-hover/link:translate-x-px" />
+    </a>
+  )
+}
+
+function BrowserFrame({ src, alt, url }: { src: string; alt: string; url?: string }) {
+  const host = url ? new URL(url).host : undefined
+  return (
+    <div className="overflow-hidden rounded-[16px] border border-border bg-background">
+      <div className="flex h-9 items-center gap-3 border-b border-border px-4">
+        <div className="flex gap-1.5" aria-hidden>
+          <span className="h-2.5 w-2.5 rounded-full bg-border" />
+          <span className="h-2.5 w-2.5 rounded-full bg-border" />
+          <span className="h-2.5 w-2.5 rounded-full bg-border" />
+        </div>
+        {host && <span className="truncate font-mono text-micro text-subtle">{host}</span>}
+      </div>
+      <div className="aspect-[16/10] overflow-hidden">
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+    </div>
+  )
+}
 
 export function WorkSection() {
-  const projects = [
-    {
-      title: "Atlas Suite (Multi-Tenant ERP & CMS)",
-      description: "Personal product in active development: a multi-tenant ERP and CMS for freelancers and small businesses. Invoicing with per-series consecutive folios, immutable issued documents and PDF generation, a Markdown-driven public website per organization, and strict per-organization data isolation with owner/admin/member roles and private S3 storage.",
-      image: "/atlas-suite.png",
-      technologies: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "NextAuth.js", "AWS S3", "Stripe"],
-      liveUrl: "https://app.edgaropech.dev",
-    },
-    {
-      title: "Rumbo (Multi-Tenant Project Management)",
-      description: "Internal boards-and-tasks tool built to replace Monday.com: drag-and-drop kanban boards, task assignment and comments, and progress reports \u2014 workload per person, board status, cycle time and due-date compliance \u2014 over fifteen months of imported history. A Monday-morning cron drafts a weekly executive summary with the Claude API from exact metrics and emails it to stakeholders. Multi-tenant with strict per-organization isolation and Google sign-in. Note: access is restricted to team members.",
-      image: "/rumbo.png",
-      technologies: ["Next.js", "TypeScript", "Drizzle ORM", "PostgreSQL", "Supabase", "Claude API", "Resend", "Vercel Cron"],
-      liveUrl: "https://rumbo.edgaropech.dev",
-      liveUrlLabel: "Login Page",
-    },
-    {
-      title: "AI-Powered Supply Chain SaaS (Vemio)",
-      description: "Enterprise SaaS platform featuring generative AI copilots (built with LangChain and Generative UI), predictive demand forecasting, Revenue Growth Management models, and custom promotions. Note: Access to the production app is restricted, but the first-version mockup is publicly accessible.",
-      image: "/vemio.png",
-      technologies: ["Next.js", "TypeScript", "LangChain", "Generative UI", "Python", "Supabase"],
-      liveUrl: "https://www.vemio.com.mx",
-      liveUrlLabel: "Landing Page",
-      secondaryUrl: "https://bi-comercial.vemio.com.mx/login",
-      secondaryUrlLabel: "App Login",
-      tertiaryUrl: "https://bi-comercial-vemio.vercel.app",
-      tertiaryUrlLabel: "V1 Mockup",
-    },
-    {
-      title: "Logistics & Delivery Dashboard (Grupo Femsa-Coca Cola)",
-      description: "Semi-real-time operations dashboard for tracking delivery metrics, order fulfillment rates, and incident logging across Latin America. Note: Access restricted to authorized personnel only.",
-      image: "/ruta-kof.png",
-      technologies: ["React", "Phoenix (Elixir)", "Vite", "Webpack", "AWS", "SQL Server"],
-      liveUrl: "https://noc.kof.com",
-      liveUrlLabel: "Login Page",
-    },
-    {
-      title: "Job Board Platform (UPQROO University)",
-      description: "A robust full-stack employment board connecting students and alumni with employers, optimized for institutional server specifications.",
-      image: "/upqroo-bolsa.png",
-      technologies: ["Next.js", "Prisma", "MySQL", "Google OAuth", "Apache2"],
-      liveUrl: "http://redtalento.upqroo.edu.mx",
-      githubUrl: "https://github.com/upqroo-organization/upqroo-bolsa-empleo",
-    },
-    {
-      title: "Insurance Quotation Flow (Clupp)",
-      description: "A high-conversion responsive web app for vehicle and gadget insurance quotation featuring Stripe payments, user tracking, and an 80% database load reduction.",
-      image: "/clupp.png",
-      technologies: ["React", "Firebase", "Stripe", "Material-UI", "Express.js"],
-      liveUrl: "https://clupp.com.mx",
-      liveUrlLabel: "Landing Page",
-      secondaryUrl: "https://cotizador-clupp.web.app/",
-      secondaryUrlLabel: "Quotation App",
-    },
-    {
-      title: "Where in the world",
-      description: "Interactive country search application displaying geographical, demographic, and political data from a REST API.",
-      image: "https://i.imgur.com/atHOy47.png",
-      technologies: ["React", "REST API"],
-      liveUrl: "https://nfsedg.github.io/restapi-countrys/",
-      githubUrl: "https://github.com/Nfsedg/restapi-countrys/tree/master",
-    },
-    {
-      title: "Social Media App",
-      description: "Collaborative project management tool featuring real-time state updates and social interaction.",
-      image: "https://i.imgur.com/B1dr3i2.png",
-      technologies: ["React", "MongoDB", "Express.js", "Node.js"],
-      liveUrl: "https://the-new-social-media-app.vercel.app/",
-      githubUrl: "https://github.com/Nfsedg/TheNewSocialMedia-app",
-    },
-  ]
-
   return (
-    <section id="work" className="py-24 bg-background">
-      <div className="max-w-[1280px] mx-auto px-6 sm:px-8 w-full">
-        <div className="max-w-[1152px] mx-auto">
-          {/* Header */}
-          <div className="text-left mb-16">
-            <h2 className="text-h2 font-bold text-foreground tracking-tight mb-4">
-              Featured Work
-            </h2>
-            <p className="text-body text-secondary-text max-w-2xl">
-              A curated selection of software projects showcasing full-stack development, AI integrations, and cloud architectures.
-            </p>
-          </div>
+    <section id="work" className="relative py-24 sm:py-32">
+      <div className="shell">
+        <SectionHeading
+          index="01"
+          label="Selected work"
+          title="Products shipped end to end, from schema to interface."
+          description="Each project lists the decisions that mattered, not just the stack. The interesting part of software is usually the trade-off."
+        />
 
-          {/* Grid Layout */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
-              <article
-                key={index}
-                className="bg-card border border-border rounded-[20px] overflow-hidden flex flex-col justify-between shadow-none transition-colors duration-150"
-              >
-                <div>
-                  {/* Project Image Container */}
-                  <div className="relative aspect-video w-full overflow-hidden border-b border-border bg-background">
-                    <img
-                      src={project.image || "/placeholder.svg"}
-                      alt={`Interface screenshot of ${project.title}`}
-                      className="w-full h-full object-cover transition-transform duration-200 hover:scale-[1.01]"
-                      loading="lazy"
-                    />
-                  </div>
-                  
-                  {/* Text Details */}
-                  <div className="p-6">
-                    <h3 className="text-h3 font-bold text-foreground tracking-tight mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-small text-secondary-text leading-relaxed mb-6">
-                      {project.description}
-                    </p>
-                    
-                    {/* Tech Badges */}
-                    <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <Badge
-                          key={tech}
-                          variant="outline"
-                          className="bg-background text-secondary-text text-caption border-border rounded-[12px] px-3 py-1 font-medium font-mono"
-                        >
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                </div>
+        <div className="space-y-24 sm:space-y-32">
+          {featuredProjects.map((project, i) => (
+            <article key={project.slug} className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+              <Reveal className={cn("lg:col-span-7", i % 2 === 1 && "lg:order-2")}>
+                <Spotlight className="group rounded-[20px] border border-border bg-card p-3 transition-transform duration-700 ease-out [transform:perspective(1400px)] hover:[transform:perspective(1400px)_rotateX(1.5deg)_rotateY(-2deg)]">
+                  <BrowserFrame
+                    src={project.image}
+                    alt={`${project.title} interface`}
+                    url={project.links[0]?.href}
+                  />
+                </Spotlight>
+              </Reveal>
 
-                {/* Actions Footer */}
-                <div className="p-6 pt-0 flex flex-wrap gap-3">
-                  {project.liveUrl && (
-                    <Button
-                      asChild
-                      size="sm"
-                      variant="outline"
-                      className="border-border hover:border-foreground hover:text-foreground text-caption font-medium transition-colors bg-transparent text-secondary-text rounded-[12px] h-9 px-4"
-                    >
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit Live Demo for ${project.title}`}
-                        className="flex items-center gap-1.5"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        {project.liveUrlLabel || "Live Demo"}
-                      </a>
-                    </Button>
-                  )}
-                  {project.secondaryUrl && (
-                    <Button
-                      asChild
-                      size="sm"
-                      variant="outline"
-                      className="border-border hover:border-foreground hover:text-foreground text-caption font-medium transition-colors bg-transparent text-secondary-text rounded-[12px] h-9 px-4"
-                    >
-                      <a
-                        href={project.secondaryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit ${project.secondaryUrlLabel} for ${project.title}`}
-                        className="flex items-center gap-1.5"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        {project.secondaryUrlLabel}
-                      </a>
-                    </Button>
-                  )}
-                  {project.tertiaryUrl && (
-                    <Button
-                      asChild
-                      size="sm"
-                      variant="outline"
-                      className="border-border hover:border-foreground hover:text-foreground text-caption font-medium transition-colors bg-transparent text-secondary-text rounded-[12px] h-9 px-4"
-                    >
-                      <a
-                        href={project.tertiaryUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit ${project.tertiaryUrlLabel} for ${project.title}`}
-                        className="flex items-center gap-1.5"
-                      >
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        {project.tertiaryUrlLabel}
-                      </a>
-                    </Button>
-                  )}
-                  {project.githubUrl && (
-                    <Button
-                      asChild
-                      size="sm"
-                      variant="outline"
-                      className="border-border hover:border-foreground hover:text-foreground text-caption font-medium transition-colors bg-transparent text-secondary-text rounded-[12px] h-9 px-4"
-                    >
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Visit GitHub repository code for ${project.title}`}
-                        className="flex items-center gap-1.5"
-                      >
-                        <Github className="h-3.5 w-3.5" />
-                        Code
-                      </a>
-                    </Button>
-                  )}
+              <Reveal delay={0.1} className={cn("lg:col-span-5", i % 2 === 1 && "lg:order-1")}>
+                <p className="mb-4 font-mono text-micro uppercase tracking-[0.16em] text-accent">{project.kicker}</p>
+                <h3 className="text-h1 font-semibold tracking-tight">{project.title}</h3>
+                <p className="mt-5 text-small text-muted-foreground text-pretty">{project.summary}</p>
+
+                <ul className="mt-8 space-y-3 border-l border-border pl-5">
+                  {project.decisions.map((decision) => (
+                    <li key={decision} className="relative text-caption text-muted-foreground text-pretty">
+                      <span
+                        aria-hidden
+                        className="absolute top-[0.6em] -left-[23px] h-[5px] w-[5px] rounded-full bg-accent"
+                      />
+                      {decision}
+                    </li>
+                  ))}
+                </ul>
+
+                <ul className="mt-8 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-micro text-subtle" aria-label="Stack">
+                  {project.stack.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+
+                <div className="mt-8 flex flex-wrap gap-2">
+                  {project.links.map((link) => (
+                    <LinkPill key={link.href} link={link} title={project.title} />
+                  ))}
                 </div>
-              </article>
-            ))}
-          </div>
+                {project.note && <p className="mt-4 text-micro text-subtle">{project.note}</p>}
+              </Reveal>
+            </article>
+          ))}
         </div>
+
+        <Reveal className="mt-32 mb-10 flex items-center gap-4">
+          <h3 className="font-mono text-micro uppercase tracking-[0.2em] text-muted-foreground">More work</h3>
+          <span className="h-px flex-1 bg-border" aria-hidden />
+        </Reveal>
+
+        <div className="grid gap-5 md:grid-cols-3">
+          {projects.map((project, i) => (
+            <Reveal key={project.title} delay={i * 0.08} className="h-full">
+              <Spotlight className="group flex h-full flex-col rounded-[20px] border border-border bg-card p-3">
+                <div className="aspect-[16/10] overflow-hidden rounded-[14px] border border-border bg-background">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} interface`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-3 pt-5">
+                  <p className="font-mono text-micro uppercase tracking-[0.14em] text-subtle">{project.kicker}</p>
+                  <h4 className="mt-2 text-small font-semibold">{project.title}</h4>
+                  <p className="mt-2 flex-1 text-caption text-muted-foreground text-pretty">{project.summary}</p>
+                  <p className="mt-4 font-mono text-micro text-subtle">{project.stack.join(" · ")}</p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.links.map((link) => (
+                      <LinkPill key={link.href} link={link} title={project.title} />
+                    ))}
+                  </div>
+                </div>
+              </Spotlight>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal className="mt-5 divide-y divide-border rounded-[20px] border border-border">
+          {earlierProjects.map((project) => (
+            <div key={project.title} className="flex flex-col gap-3 p-5 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
+                <span className="text-small font-medium">{project.title}</span>
+                <span className="text-caption text-muted-foreground">{project.summary}</span>
+              </div>
+              <div className="flex items-center gap-4">
+                <span className="hidden font-mono text-micro text-subtle lg:inline">{project.stack.join(" · ")}</span>
+                {project.links.map((link) => (
+                  <LinkPill key={link.href} link={link} title={project.title} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </Reveal>
       </div>
     </section>
   )
